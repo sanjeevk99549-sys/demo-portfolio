@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============ PRIMARY SEO TAGS ============ -->
+<!-- This <title> is the blue clickable headline in Google results. Keep it under ~60 chars. -->
+<title>Tricky | Full Stack Developer — 5+ Years Experience</title>
+<!-- This <meta description> is the grey snippet text shown UNDER the title in Google results. Keep it 140–160 chars, and make it read like ad copy: what you do + years + standout skill. -->
+<meta name="description" content="Tricky is a Full Stack Developer with 5+ years building fast, scalable web apps with React, Node.js & cloud infrastructure. View projects & get in touch." />
+<meta name="keywords" content="Tricky, full stack developer, web developer portfolio, React developer, Node.js developer, JavaScript developer, TypeScript developer, freelance developer" />
+<meta name="author" content="Tricky" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.trickydev.com/" />
+
+<!-- ============ OPEN GRAPH (Facebook, LinkedIn, WhatsApp previews) ============ -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.trickydev.com/" />
+<meta property="og:title" content="Tricky | Full Stack Developer — 5+ Years Experience" />
+<meta property="og:description" content="Full Stack Developer with 5+ years building fast, scalable web apps with React, Node.js & cloud infrastructure." />
+<meta property="og:image" content="https://www.trickydev.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- ============ TWITTER / X CARD ============ -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tricky | Full Stack Developer — 5+ Years Experience" />
+<meta name="twitter:description" content="Full Stack Developer with 5+ years building fast, scalable web apps with React, Node.js & cloud infrastructure." />
+<meta name="twitter:image" content="https://www.trickydev.com/og-image.png" />
+
+<meta name="theme-color" content="#070b12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c131d'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='800' font-size='17' fill='%232dd9c5' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+<!-- ============ STRUCTURED DATA (helps Google show a richer result / knowledge panel) ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tricky",
+  "jobTitle": "Full Stack Developer",
+  "description": "Full Stack Developer with 5+ years of experience building web applications with React, Node.js, and cloud infrastructure.",
+  "url": "https://www.trickydev.com/",
+  "sameAs": [
+    "https://github.com/tricky",
+    "https://www.linkedin.com/in/tricky",
+    "https://twitter.com/tricky_dev"
+  ],
+  "knowsAbout": ["JavaScript", "TypeScript", "React", "Node.js", "Python", "AWS", "Docker", "PostgreSQL", "MongoDB"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #070b12;
+    --bg-soft: #0c131d;
+    --surface: #111a26;
+    --surface-2: #16212f;
+    --border: #1e2c3d;
+    --text: #dbe6f0;
+    --text-dim: #7f92a8;
+    --text-faint: #4c5b6e;
+    --teal: #2dd9c5;
+    --teal-dim: #1a8f81;
+    --blue: #4f9dff;
+    --amber: #ffb454;
+    --danger: #ff6b6b;
+    --grad: linear-gradient(120deg, var(--teal), var(--blue));
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --radius: 10px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection{ background: var(--teal); color: #061019; }
+
+  a{ color: inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  /* subtle grid + glow backdrop */
+  .bg-fx{
+    position: fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(600px circle at 15% 10%, rgba(45,217,197,0.10), transparent 60%),
+      radial-gradient(700px circle at 85% 30%, rgba(79,157,255,0.09), transparent 60%),
+      linear-gradient(var(--bg), var(--bg));
+  }
+  .bg-grid{
+    position: fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+
+  :focus-visible{ outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(7,11,18,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1120px; margin:0 auto;
+  }
+  .brand{
+    font-family: var(--mono); font-weight:700; font-size: 1.05rem;
+    display:flex; align-items:center; gap:8px; color: var(--text);
+  }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  .brand span{ color: var(--text-dim); font-weight:400; }
+
+  .navlinks{ display:flex; gap: 30px; font-family: var(--mono); font-size:0.85rem; }
+  .navlinks a{ color: var(--text-dim); position:relative; padding: 4px 0; transition: color .2s; }
+  .navlinks a:hover{ color: var(--teal); }
+  .navlinks a::before{ content: attr(data-idx); color: var(--teal-dim); margin-right:6px; }
+
+  .nav-cta{
+    font-family: var(--mono); font-size:0.8rem; font-weight:600;
+    padding: 9px 16px; border-radius: 7px; border:1px solid var(--teal-dim);
+    color: var(--teal); background: rgba(45,217,197,0.06); transition: all .2s;
+  }
+  .nav-cta:hover{ background: rgba(45,217,197,0.15); box-shadow: 0 0 18px rgba(45,217,197,0.25); }
+
+  .menu-btn{ display:none; background:none; border:none; color:var(--text); font-size: 1.4rem; cursor:pointer; }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{ padding: 90px 0 70px; }
+  .hero-inner{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items:center; }
+
+  .eyebrow{
+    font-family: var(--mono); font-size:0.8rem; color: var(--teal);
+    letter-spacing: 0.06em; display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow .bar{ width:26px; height:1px; background: var(--teal-dim); }
+
+  .hero h1{
+    font-family: var(--mono); font-weight:800; font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    line-height:1.12; letter-spacing:-0.01em; margin-bottom: 18px;
+  }
+  .hero h1 .grad{
+    background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{
+    color: var(--text-dim); font-size: 1.05rem; max-width: 480px; margin-bottom: 30px;
+  }
+  .hero p.lead b{ color: var(--text); font-weight:600; }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 38px; }
+  .btn{
+    font-family: var(--mono); font-size:0.88rem; font-weight:600; padding: 13px 22px;
+    border-radius: 8px; cursor:pointer; transition: all .2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{
+    background: var(--grad); color:#04121a; border:none;
+  }
+  .btn-primary:hover{ filter:brightness(1.08); box-shadow: 0 0 26px rgba(45,217,197,0.35); transform: translateY(-1px); }
+  .btn-ghost{
+    background:transparent; color:var(--text); border:1px solid var(--border);
+  }
+  .btn-ghost:hover{ border-color: var(--teal-dim); color: var(--teal); }
+
+  .hero-stats{ display:flex; gap: 34px; }
+  .hero-stats div{ font-family:var(--mono); }
+  .hero-stats .num{ font-size:1.5rem; font-weight:700; color: var(--text); }
+  .hero-stats .num span{ color:var(--teal); }
+  .hero-stats .lbl{ font-size:0.72rem; color: var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;}
+
+  /* terminal card */
+  .term{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(45,217,197,0.03);
+    overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding: 12px 16px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .term-bar .dot{ width:11px; height:11px; border-radius:50%; }
+  .term-bar .r{ background:#ff5f56; } .term-bar .y{ background:#ffbd2e; } .term-bar .g{ background:#27c93f; }
+  .term-bar .fname{ margin-left: 10px; font-family: var(--mono); font-size:0.78rem; color: var(--text-faint); }
+  .term-body{ padding: 22px 20px; font-family: var(--mono); font-size:0.88rem; min-height: 260px; }
+  .term-body .ln{ color: var(--text-faint); display:inline-block; width:18px; }
+  .term-body .prompt{ color: var(--teal); }
+  .term-body .cmd{ color: var(--text); }
+  .term-body .out{ color: var(--text-dim); margin: 4px 0 14px 24px; }
+  .term-body .key{ color: var(--blue); }
+  .term-body .str{ color: var(--amber); }
+  .cursor{ display:inline-block; width:8px; height:16px; background: var(--teal); margin-left:4px; animation: blink 1s steps(1) infinite; vertical-align: -3px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding: 90px 0; }
+  .sec-head{ margin-bottom: 50px; }
+  .sec-head .eyebrow{ margin-bottom: 10px; }
+  .sec-head h2{ font-family: var(--mono); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight:700; }
+  .sec-head p{ color: var(--text-dim); margin-top:10px; max-width: 560px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items:start; }
+  .about-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; font-family: var(--mono); font-size: 0.85rem;
+  }
+  .about-card .row{ display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .about-card .row:last-child{ border-bottom:none; }
+  .about-card .row .k{ color: var(--text-faint); }
+  .about-card .row .v{ color: var(--text); }
+  .about-card .v.ok{ color: var(--teal); }
+
+  .about-text p{ color: var(--text-dim); margin-bottom: 18px; }
+  .about-text b{ color: var(--text); }
+  .badges{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 22px; }
+  .badge{
+    font-family: var(--mono); font-size:0.76rem; padding: 7px 12px; border-radius:6px;
+    background: var(--surface-2); border:1px solid var(--border); color: var(--text-dim);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover{ border-color: var(--teal-dim); transform: translateY(-3px); }
+  .skill-card .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .skill-card h3{ font-family: var(--mono); font-size:0.95rem; font-weight:600; }
+  .skill-card .pct{ font-family: var(--mono); font-size:0.78rem; color: var(--teal); }
+  .bar-track{ height:6px; background: var(--surface-2); border-radius:4px; overflow:hidden; margin-bottom: 12px; }
+  .bar-fill{ height:100%; background: var(--grad); border-radius:4px; }
+  .skill-card p{ font-size:0.82rem; color: var(--text-faint); }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{ position:relative; padding-left: 34px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background: linear-gradient(var(--teal-dim), transparent);
+  }
+  .tl-item{ position:relative; padding-bottom: 46px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:12px; height:12px; border-radius:50%;
+    background: var(--bg); border:2px solid var(--teal); box-shadow: 0 0 12px rgba(45,217,197,0.4);
+  }
+  .tl-top{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .tl-role{ font-family: var(--mono); font-weight:700; font-size:1.05rem; }
+  .tl-period{ font-family: var(--mono); font-size:0.78rem; color: var(--teal); background: rgba(45,217,197,0.08); padding:4px 10px; border-radius:5px; }
+  .tl-org{ color: var(--blue); font-size:0.9rem; margin-bottom:10px; font-weight:600; }
+  .tl-item p{ color: var(--text-dim); font-size:0.92rem; max-width: 640px; margin-bottom:12px; }
+  .tl-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tl-tags span{ font-family:var(--mono); font-size:0.72rem; color: var(--text-faint); background: var(--surface-2); border:1px solid var(--border); padding:3px 9px; border-radius:5px; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .proj-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    overflow:hidden; transition: transform .25s, border-color .25s;
+  }
+  .proj-card:hover{ transform: translateY(-4px); border-color: var(--teal-dim); }
+  .proj-top{
+    height: 150px; position:relative; display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--border); overflow:hidden;
+  }
+  .proj-top::before{
+    content:''; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 85%);
+  }
+  .proj-top::after{
+    content: attr(data-tag); position:absolute; top:12px; right:12px; z-index:2;
+    font-family: var(--mono); font-size:0.68rem; color: var(--teal); border:1px solid var(--teal-dim);
+    padding: 3px 8px; border-radius:5px; background: rgba(7,11,18,0.55); backdrop-filter: blur(4px);
+  }
+  .proj-icon{
+    position:relative; z-index:1; width:60px; height:60px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .proj-icon svg{ width:28px; height:28px; }
+  .proj-body{ padding: 20px; }
+  .proj-body h3{ font-family: var(--mono); font-size:1.02rem; margin-bottom:8px; }
+  .proj-body p{ color: var(--text-dim); font-size:0.86rem; margin-bottom: 14px; }
+  .proj-tags{ display:flex; gap:7px; flex-wrap:wrap; margin-bottom:16px; }
+  .proj-tags span{ font-family:var(--mono); font-size:0.7rem; color: var(--blue); background: rgba(79,157,255,0.08); padding:3px 8px; border-radius:5px; }
+  .proj-links{ display:flex; gap:16px; font-family: var(--mono); font-size:0.8rem; }
+  .proj-links a{ color: var(--text-dim); display:flex; align-items:center; gap:6px; transition: color .2s; }
+  .proj-links a:hover{ color: var(--teal); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .test-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .test-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .test-quote{ font-family: var(--mono); color: var(--teal); font-size:1.6rem; line-height:1; margin-bottom:10px; }
+  .test-card p{ color: var(--text-dim); font-size:0.88rem; margin-bottom:18px; }
+  .test-who{ display:flex; align-items:center; gap:10px; }
+  .test-avatar{
+    width:36px; height:36px; border-radius:50%; background: var(--grad);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; color:#04121a; font-size:0.85rem;
+  }
+  .test-who .name{ font-size:0.86rem; font-weight:600; color: var(--text); }
+  .test-who .role{ font-size:0.74rem; color: var(--text-faint); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:start; }
+  .contact-info p{ color: var(--text-dim); margin-bottom: 26px; max-width:420px; }
+  .clinks{ display:flex; flex-direction:column; gap:14px; }
+  .clinks a{
+    display:flex; align-items:center; gap:12px; font-family: var(--mono); font-size:0.88rem;
+    color: var(--text-dim); transition: color .2s;
+  }
+  .clinks a:hover{ color: var(--teal); }
+  .clinks .ic{
+    width:34px; height:34px; border-radius:8px; background: var(--surface-2); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color: var(--text-dim); transition: color .2s, border-color .2s;
+  }
+  .clinks a:hover .ic{ color: var(--teal); border-color: var(--teal-dim); }
+
+  form{ display:flex; flex-direction:column; gap:16px; }
+  .field label{ display:block; font-family: var(--mono); font-size:0.76rem; color: var(--text-faint); margin-bottom:7px; }
+  .field input, .field textarea{
+    width:100%; background: var(--surface); border:1px solid var(--border); border-radius:8px;
+    padding: 12px 14px; color: var(--text); font-family: var(--sans); font-size:0.9rem; resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{ border-color: var(--teal-dim); }
+  .submit-btn{ align-self:flex-start; margin-top:6px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top: 1px solid var(--border); padding: 34px 0; }
+  .foot-row{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  .foot-row .l{ font-family: var(--mono); font-size:0.8rem; color: var(--text-faint); }
+  .foot-social{ display:flex; align-items:center; gap:18px; font-family: var(--mono); font-size:0.8rem; }
+  .foot-social a{ color: var(--text-faint); transition: color .2s; display:flex; align-items:center; }
+  .foot-social a:hover{ color: var(--teal); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.show{ opacity:1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .cursor{ animation:none; }
+  }
+
+  @media (max-width: 920px){
+    .hero-inner, .about-grid, .contact-grid{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: repeat(2,1fr); }
+    .proj-grid{ grid-template-columns: 1fr; }
+    .test-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px){
+    .navlinks{ display:none; }
+    .menu-btn{ display:block; }
+    .hero{ padding: 60px 0 40px; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .hero-stats{ flex-wrap:wrap; row-gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="dot"></span>tricky<span>.dev</span></div>
+    <ul class="navlinks">
+      <li><a href="#about" data-idx="01">about</a></li>
+      <li><a href="#skills" data-idx="02">skills</a></li>
+      <li><a href="#experience" data-idx="03">experience</a></li>
+      <li><a href="#projects" data-idx="04">projects</a></li>
+      <li><a href="#contact" data-idx="05">contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">hire_me()</a>
+    <button class="menu-btn" aria-label="menu">☰</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow"><span class="bar"></span>AVAILABLE FOR FREELANCE &amp; FULL-TIME</div>
+        <h1>Hi, I'm <span class="grad">Tricky</span> —<br/>I build fast,<br/>reliable web systems.</h1>
+        <p class="lead">Full Stack Developer with <b>5+ years</b> of experience turning complex problems into clean, scalable code. I work across the stack — from pixel-perfect interfaces to the infrastructure underneath.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num"><span>5</span>+</div><div class="lbl">Years Exp.</div></div>
+          <div><div class="num"><span>60</span>+</div><div class="lbl">Projects Shipped</div></div>
+          <div><div class="num"><span>30</span>+</div><div class="lbl">Happy Clients</div></div>
+          <div><div class="num"><span>12</span></div><div class="lbl">Technologies</div></div>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="fname">tricky@dev ~ zsh</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>ABOUT</div>
+        <h2>Who I am</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="row"><span class="k">name</span><span class="v">Tricky</span></div>
+          <div class="row"><span class="k">role</span><span class="v">Full Stack Developer</span></div>
+          <div class="row"><span class="k">experience</span><span class="v ok">5+ years</span></div>
+          <div class="row"><span class="k">location</span><span class="v">Remote / Hybrid</span></div>
+          <div class="row"><span class="k">focus</span><span class="v">Web Apps, APIs, Cloud</span></div>
+          <div class="row"><span class="k">status</span><span class="v ok">open_to_work: true</span></div>
+        </div>
+        <div class="about-text reveal">
+          <p>I'm a <b>full stack developer</b> with over <b>five years</b> of hands-on experience designing, building, and shipping production software — from early-stage MVPs to systems serving real, everyday traffic.</p>
+          <p>My work spans <b>frontend engineering</b>, <b>backend architecture</b>, <b>database design</b>, and <b>cloud deployment</b>. I care about clean code, thoughtful UX, and systems that stay reliable long after launch day.</p>
+          <p>Outside of client work, I contribute to open-source, mentor junior developers, and write about practical engineering patterns.</p>
+          <div class="badges">
+            <span class="badge">Problem Solver</span>
+            <span class="badge">Clean Code Advocate</span>
+            <span class="badge">Team Player</span>
+            <span class="badge">Fast Learner</span>
+            <span class="badge">Open Source Contributor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>SKILLS</div>
+        <h2>Tools of the trade</h2>
+        <p>Technologies I use daily to design, build, and ship software.</p>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>EXPERIENCE</div>
+        <h2>Where I've worked</h2>
+        <p>Five-plus years across product startups and established teams.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>PROJECTS</div>
+        <h2>Selected work</h2>
+        <p>A few projects I've designed, built, and shipped end to end.</p>
+      </div>
+      <div class="proj-grid" id="projGrid"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>TESTIMONIALS</div>
+        <h2>What people say</h2>
+      </div>
+      <div class="test-grid" id="testGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="bar"></span>CONTACT</div>
+        <h2>Let's build something</h2>
+        <p>Have a project in mind or just want to say hi? My inbox is open.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>Whether it's a full product build, a tricky bug, or a long-term collaboration — I'm happy to talk through it. Usually reply within a day.</p>
+          <div class="clinks">
+            <a href="mailto:hello@tricky.dev"><span class="ic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+            </span> hello@tricky.dev</a>
+            <a href="#"><span class="ic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.68.42.36.78 1.08.78 2.18 0 1.58-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.98 10.98 0 0023.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+            </span> github.com/tricky</a>
+            <a href="#"><span class="ic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </span> linkedin.com/in/tricky</a>
+            <a href="#"><span class="ic">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.9 2H22l-7.6 8.67L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.13-9.28L1 2h7.2l4.97 6.58L18.9 2zm-1.23 18h1.72L6.4 3.9H4.55L17.67 20z"/></svg>
+            </span> @tricky_dev</a>
+          </div>
+        </div>
+        <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent='Sent ✓';">
+          <div class="field"><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name" required /></div>
+          <div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="you@example.com" required /></div>
+          <div class="field"><label for="ms">Message</label><textarea id="ms" rows="4" placeholder="Tell me about your project..." required></textarea></div>
+          <button type="submit" class="btn btn-primary submit-btn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="l">© 2026 Tricky. Built with care, coffee & JetBrains Mono.</div>
+    <div class="foot-social">
+      <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.68.42.36.78 1.08.78 2.18 0 1.58-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.98 10.98 0 0023.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+      <a href="#" aria-label="Twitter / X"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.9 2H22l-7.6 8.67L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.13-9.28L1 2h7.2l4.97 6.58L18.9 2zm-1.23 18h1.72L6.4 3.9H4.55L17.67 20z"/></svg></a>
+      <a href="#" aria-label="Resume">Resume</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- terminal typing sequence ----
+  const termBody = document.getElementById('termBody');
+  const lines = [
+    { cmd: 'whoami', out: 'Tricky — Full Stack Developer' },
+    { cmd: 'cat experience.txt', out: '5+ years building web apps & APIs' },
+    { cmd: 'ls skills/', out: 'react  node  typescript  python  aws  docker' },
+    { cmd: 'echo $STATUS', out: 'available_for_hire = true' },
+  ];
+  let li = 0;
+  function typeLine(){
+    if(li >= lines.length){
+      termBody.insertAdjacentHTML('beforeend', `<div><span class="prompt">tricky@dev</span> <span class="cmd">$</span> <span class="cursor"></span></div>`);
+      return;
+    }
+    const { cmd, out } = lines[li];
+    const row = document.createElement('div');
+    row.innerHTML = `<span class="prompt">tricky@dev</span> <span class="cmd">$ </span><span class="typed"></span>`;
+    termBody.appendChild(row);
+    const typedEl = row.querySelector('.typed');
+    let ci = 0;
+    const typer = setInterval(() => {
+      typedEl.textContent += cmd[ci];
+      ci++;
+      if(ci >= cmd.length){
+        clearInterval(typer);
+        setTimeout(() => {
+          termBody.insertAdjacentHTML('beforeend', `<div class="out">${out}</div>`);
+          li++;
+          setTimeout(typeLine, 260);
+        }, 220);
+      }
+    }, 34);
+  }
+  typeLine();
+
+  // ---- skills ----
+  const skills = [
+    { name: 'JavaScript / TypeScript', pct: 95, note: 'ES6+, async patterns, type-safe apps' },
+    { name: 'React / Next.js', pct: 92, note: 'Component architecture, SSR, hooks' },
+    { name: 'Node.js / Express', pct: 90, note: 'REST & GraphQL APIs, middleware design' },
+    { name: 'Python', pct: 82, note: 'Automation, scripting, data tasks' },
+    { name: 'PostgreSQL / MongoDB', pct: 88, note: 'Schema design, query optimization' },
+    { name: 'AWS / Docker', pct: 80, note: 'CI/CD, containers, cloud deployment' },
+    { name: 'Git & GitHub', pct: 96, note: 'Branching strategy, code review' },
+    { name: 'Tailwind / CSS', pct: 91, note: 'Responsive, accessible interfaces' },
+    { name: 'System Design', pct: 78, note: 'Scalable architecture, tradeoffs' },
+  ];
+  const skillsGrid = document.getElementById('skillsGrid');
+  skills.forEach((s, i) => {
+    skillsGrid.insertAdjacentHTML('beforeend', `
+      <div class="skill-card reveal">
+        <div class="top"><h3>${s.name}</h3><span class="pct">${s.pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-target="${s.pct}"></div></div>
+        <p>${s.note}</p>
+      </div>`);
+  });
+
+  // ---- experience timeline ----
+  const exp = [
+    {
+      role: 'Senior Full Stack Developer', org: 'Nimbus Technologies', period: '2023 — Present',
+      desc: 'Leading a team of 4 engineers building a multi-tenant SaaS platform. Owned architecture decisions, cut API latency by 40%, and mentored two junior developers.',
+      tags: ['React', 'Node.js', 'AWS', 'PostgreSQL', 'Leadership']
+    },
+    {
+      role: 'Full Stack Developer', org: 'Vertex Labs', period: '2021 — 2023',
+      desc: 'Built and shipped core features for a fintech dashboard used by 10k+ monthly users. Migrated legacy codebase to TypeScript, reducing production bugs by 30%.',
+      tags: ['TypeScript', 'Next.js', 'MongoDB', 'Docker']
+    },
+    {
+      role: 'Backend Developer', org: 'Codeforge Studio', period: '2020 — 2021',
+      desc: 'Designed REST APIs and internal tooling for e-commerce clients. Set up CI/CD pipelines that cut deployment time from hours to minutes.',
+      tags: ['Python', 'Django', 'Redis', 'CI/CD']
+    },
+    {
+      role: 'Junior Web Developer', org: 'PixelCraft Agency', period: '2019 — 2020',
+      desc: 'Started my career building responsive marketing sites and small web apps for agency clients, picking up the fundamentals of clean, maintainable code.',
+      tags: ['JavaScript', 'HTML/CSS', 'WordPress']
+    },
+  ];
+  const timeline = document.getElementById('timeline');
+  exp.forEach(e => {
+    timeline.insertAdjacentHTML('beforeend', `
+      <div class="tl-item reveal">
+        <div class="tl-top"><span class="tl-role">${e.role}</span><span class="tl-period">${e.period}</span></div>
+        <div class="tl-org">${e.org}</div>
+        <p>${e.desc}</p>
+        <div class="tl-tags">${e.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>`);
+  });
+
+  // ---- projects ----
+  const projects = [
+    {
+      tag: 'Full Stack', title: 'Orbit — Project Management SaaS',
+      desc: 'Kanban-style project management tool with real-time collaboration, used by small teams to track sprints.',
+      tags: ['React', 'Node.js', 'Socket.io', 'PostgreSQL'],
+      grad: 'linear-gradient(135deg, rgba(45,217,197,0.16), rgba(45,217,197,0.02))', iconBg: 'rgba(45,217,197,0.14)', iconColor: '#2dd9c5',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><rect x="5.5" y="11.5" width="4" height="6" rx="1"/><rect x="10.5" y="11.5" width="4" height="3.5" rx="1"/><rect x="15.5" y="11.5" width="4" height="4.5" rx="1"/></svg>'
+    },
+    {
+      tag: 'E-commerce', title: 'Cartly — Headless Storefront',
+      desc: 'Custom headless e-commerce frontend with a Node.js API layer, built for speed and SEO performance.',
+      tags: ['Next.js', 'Stripe', 'Redis'],
+      grad: 'linear-gradient(135deg, rgba(79,157,255,0.16), rgba(79,157,255,0.02))', iconBg: 'rgba(79,157,255,0.14)', iconColor: '#4f9dff',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 11.2a2 2 0 002 1.6h8.6a2 2 0 002-1.6L21 7.5H6.2"/></svg>'
+    },
+    {
+      tag: 'API', title: 'PulseAPI — Analytics Engine',
+      desc: 'High-throughput analytics API processing millions of events daily with sub-100ms response times.',
+      tags: ['Python', 'FastAPI', 'AWS Lambda'],
+      grad: 'linear-gradient(135deg, rgba(255,180,84,0.16), rgba(255,180,84,0.02))', iconBg: 'rgba(255,180,84,0.14)', iconColor: '#ffb454',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>'
+    },
+    {
+      tag: 'DevTool', title: 'CodeSnap — CLI Snippet Manager',
+      desc: 'Open-source CLI tool for developers to save, search, and share code snippets from the terminal.',
+      tags: ['Node.js', 'TypeScript', 'npm'],
+      grad: 'linear-gradient(135deg, rgba(167,139,250,0.16), rgba(167,139,250,0.02))', iconBg: 'rgba(167,139,250,0.14)', iconColor: '#a78bfa',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 9.5l3 2.5-3 2.5M12.5 15h5"/></svg>'
+    },
+  ];
+  const projGrid = document.getElementById('projGrid');
+  projects.forEach(p => {
+    projGrid.insertAdjacentHTML('beforeend', `
+      <div class="proj-card reveal">
+        <div class="proj-top" data-tag="${p.tag}" style="background:${p.grad}">
+          <div class="proj-icon" style="background:${p.iconBg}; color:${p.iconColor}">${p.icon}</div>
+        </div>
+        <div class="proj-body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="proj-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+          <div class="proj-links"><a href="#">↗ Live Demo</a><a href="#">⌥ Source Code</a></div>
+        </div>
+      </div>`);
+  });
+
+  // ---- testimonials ----
+  const testis = [
+    { name: 'Ananya Sharma', role: 'CTO, Nimbus Technologies', text: 'Tricky rebuilt our core platform architecture and it hasn\\'t gone down since. Rare mix of speed and precision.' },
+    { name: 'Rohit Malhotra', role: 'Founder, Vertex Labs', text: 'One of the most dependable developers I\\'ve worked with. Ships clean code and communicates clearly.' },
+    { name: 'Sara Kim', role: 'Product Lead, Codeforge', text: 'Turned a messy legacy backend into something our whole team could finally build on confidently.' },
+  ];
+  const testGrid = document.getElementById('testGrid');
+  testis.forEach(t => {
+    const initials = t.name.split(' ').map(w => w[0]).join('');
+    testGrid.insertAdjacentHTML('beforeend', `
+      <div class="test-card reveal">
+        <div class="test-quote">"</div>
+        <p>${t.text}</p>
+        <div class="test-who">
+          <div class="test-avatar">${initials}</div>
+          <div><div class="name">${t.name}</div><div class="role">${t.role}</div></div>
+        </div>
+      </div>`);
+  });
+
+  // ---- scroll reveal ----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        en.target.classList.add('show');
+        if(en.target.classList.contains('skill-card')){
+          const fill = en.target.querySelector('.bar-fill');
+          if(fill) fill.style.width = fill.dataset.target + '%';
+        }
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
